@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            font-family: 'Lucida Sans', 'Lucida Grande', Geneva, Verdana, sans-serif;
+            padding: 1rem;
+        }
+
+        .stopwatch-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(1rem, 3vw, 2rem);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* Title */
+        .stopwatch-title {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: #e0e0e0;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Display area */
+        .stop-watch {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: clamp(1rem, 4vw, 2rem) clamp(0.5rem, 3vw, 1.5rem);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(0.3rem, 2vw, 1rem);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .time-unit h1 {
+            font-size: clamp(2.5rem, 12vw, 5.5rem);
+            font-weight: 700;
+            color: #f0c040;
+            line-height: 1;
+            min-width: 2ch;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(240, 192, 64, 0.4);
+        }
+
+        .time-unit span {
+            font-size: clamp(0.55rem, 2vw, 0.85rem);
+            color: #aaa;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 0.4rem;
+        }
+
+        /* Separator colons */
+        .separator {
+            font-size: clamp(2rem, 10vw, 4.5rem);
+            color: #f0c040;
+            font-weight: 700;
+            margin-bottom: clamp(1rem, 3vw, 1.8rem);
+            opacity: 0.6;
+            align-self: flex-start;
+            padding-top: clamp(0.3rem, 1vw, 0.5rem);
+        }
+
+        /* Buttons */
+        .btns-div {
+            display: flex;
+            flex-direction: row;
+            gap: clamp(0.6rem, 2.5vw, 1.2rem);
+            width: 100%;
+        }
+
+        .btns-div button {
+            flex: 1;
+            padding: clamp(0.6rem, 2.5vw, 1rem) clamp(0.5rem, 2vw, 1rem);
+            font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+            font-family: inherit;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.2s;
+        }
+
+        .btns-div button:active {
+            transform: scale(0.96);
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.35);
+        }
+
+        .start-btn:hover {
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.55);
+        }
+
+        .stop-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.35);
+        }
+
+        .stop-btn:hover {
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.55);
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.35);
+        }
+
+        .reset-btn:hover {
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.55);
+        }
+
+        /* Small phones */
+        @media (max-width: 360px) {
+            .btns-div {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stopwatch-wrapper">
+
+        <h2 class="stopwatch-title">Stopwatch</h2>
+
+        <div class="stop-watch">
+            <div class="time-unit">
+                <h1 class="hoursui">00</h1>
+                <span>Hours</span>
+            </div>
+            <div class="separator">:</div>
+            <div class="time-unit">
+                <h1 class="minutesui">00</h1>
+                <span>Minutes</span>
+            </div>
+            <div class="separator">:</div>
+            <div class="time-unit">
+                <h1 class="secondsui">00</h1>
+                <span>Seconds</span>
+            </div>
+        </div>
+
+        <div class="btns-div">
+            <button class="start-btn">Start</button>
+            <button class="stop-btn">Stop</button>
+            <button class="reset-btn">Reset</button>
+        </div>
+
+    </div>
+
+    <script>
+        const startBtn   = document.querySelector('.start-btn');
+        const stopBtn    = document.querySelector('.stop-btn');
+        const resetBtn   = document.querySelector('.reset-btn');
+        const secondsUi  = document.querySelector('.secondsui');
+        const minutesUi  = document.querySelector('.minutesui');
+        const hoursUi    = document.querySelector('.hoursui');
+
+        let hours   = 0;
+        let minutes = 0;
+        let seconds = 0;
+        let id;
+
+        function pad(n) {
+            return n < 10 ? `0${n}` : `${n}`;
+        }
+
+        function updateDisplay() {
+            secondsUi.textContent = pad(seconds);
+            minutesUi.textContent = pad(minutes);
+            hoursUi.textContent   = pad(hours);
+        }
+
+        startBtn.addEventListener('click', function () {
+            // Prevent stacking multiple intervals on repeated clicks
+            if (id) return;
+
+            id = setInterval(() => {
+                seconds++;
+
+                if (seconds === 60) {
+                    seconds = 0;
+                    minutes++;
+                }
+
+                if (minutes === 60) {
+                    minutes = 0;
+                    hours++;
+                }
+
+                updateDisplay();
+            }, 1000);
+        });
+
+        stopBtn.addEventListener('click', function () {
+            clearInterval(id);
+            id = null;
+        });
+
+        resetBtn.addEventListener('click', function () {
+            clearInterval(id);
+            id      = null;
+            seconds = 0;
+            minutes = 0;
+            hours   = 0;
+            updateDisplay();
+        });
+    </script>
+
+</body>
+</html>
